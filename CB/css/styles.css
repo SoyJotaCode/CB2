@@ -1,0 +1,486 @@
+/* DEFINIMOS UNA VARIABLE CSS PARA EL COLOR DORADO PARA FACILITAR CAMBIOS */
+:root {
+    --color-dorado: #DAA520;
+    /* Tono dorado más profundo */
+    --color-azul-oscuro: #001f3f;
+    --color-amarillo-brillante: #FFD600;
+    /* Para el destacado y botón Cotizar */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fff;
+    color: #222;
+    line-height: 1.5;
+}
+
+
+
+/* HERO */
+.hero {
+    background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c') no-repeat center/cover;
+    padding: 100px 60px;
+    text-align: center;
+    color: #001f3f;
+    position: relative;
+    z-index: 1;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 50px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.propiedades {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+}
+
+.card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    width: 300px;
+    text-align: left;
+    position: relative;
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.destacado {
+    background: var(--color-amarillo-brillante);
+    /* Usamos el amarillo brillante aquí */
+    font-weight: 700;
+    font-size: 12px;
+    padding: 4px 8px;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    border-radius: 4px;
+}
+
+.card-body {
+    padding: 16px;
+}
+
+.card-body p {
+    margin: 6px 0;
+}
+
+.card-body .precio {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.btn-ver {
+    background: var(--color-azul-oscuro);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.btn-ver:hover {
+    background: #002f5f;
+}
+
+/* ASESORÍAS */
+.asesorias {
+    background: var(--color-azul-oscuro);
+    color: #fff;
+    display: flex;
+    /* ⭐️ CAMBIO CLAVE: Justifica el contenido (texto e imagen) al centro. */
+    justify-content: center;
+    align-items: center;
+    /* Espacio horizontal entre texto e imagen */
+    gap: 40px;
+    /* Manteniendo tu padding de 80px arriba/abajo y 50px a los lados */
+    padding: 80px 50px;
+}
+
+.asesorias .texto {
+    /* ⭐️ CAMBIO CLAVE: Se asegura de que el texto no exceda un ancho razonable */
+    max-width: 55%;
+    /* ⭐️ ¡IMPORTANTE PARA MÓVILES! Centra el texto dentro del bloque de texto. */
+    text-align: left;
+}
+
+.asesorias h2 {
+    font-size: 28px;
+    margin-bottom: 16px;
+}
+
+.asesorias p {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.asesorias img {
+    /* Usando el ancho que definiste */
+    width: 20%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* BLOQUES DE SERVICIOS (CON LÍNEA DOBLE DORADA) */
+.bloques {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 60px;
+    background: #fff;
+}
+
+.bloque {
+    background: var(--color-azul-oscuro);
+    color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: transform .3s;
+    position: relative;
+    padding-bottom: 30px;
+    /* Más espacio para la línea doble */
+}
+
+.bloque:hover {
+    transform: scale(1.05);
+}
+
+.bloque img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.bloque h3 {
+    padding: 16px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Línea doble dorada bajo los bloques */
+
+
+
+/* SOBRE MÍ (IMAGEN CON MARCO DORADO) */
+.sobre-mi {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding: 80px 60px;
+    background: #f8f9fb;
+}
+
+/* Contenedor para la imagen con el efecto de marco */
+.sobre-mi .imagen-marco {
+    position: relative;
+    /* Para posicionar el marco interior */
+    padding: 10px;
+    /* Espacio para el marco dorado */
+    background-color: var(--color-dorado);
+    /* Color de fondo del marco */
+    border-radius: 10px;
+    /* Mismo radio que la imagen interior */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    /* Sombra para realzar */
+    width: 280px;
+    /* Ancho del contenedor del marco */
+    height: 280px;
+    /* Altura del contenedor del marco (asumiendo imagen cuadrada) */
+    display: flex;
+    /* Para centrar la imagen dentro del marco */
+    justify-content: center;
+    align-items: center;
+}
+
+.sobre-mi img {
+    width: 100%;
+    /* La imagen ocupa todo el ancho del padding interior */
+    height: 100%;
+    /* La imagen ocupa toda la altura del padding interior */
+    object-fit: cover;
+    /* Recorta la imagen para que llene el espacio */
+    border-radius: 6px;
+    /* Un poco menos redondeado para que se vea el marco dorado */
+    display: block;
+    /* Elimina espacio extra de img */
+}
+
+.sobre-mi .texto {
+    max-width: 600px;
+}
+
+.sobre-mi h2 {
+    color: var(--color-azul-oscuro);
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.sobre-mi p {
+    color: #333;
+    font-size: 16px;
+}
+
+/* SECCIONES DE CATEGORÍAS */
+.categoria {
+    display: none;
+    padding: 80px 60px;
+    text-align: center;
+}
+
+.categoria h2 {
+    color: var(--color-azul-oscuro);
+    margin-bottom: 40px;
+    font-size: 30px;
+}
+
+.categoria .grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.categoria .item {
+    width: 280px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.categoria img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.categoria p {
+    padding: 12px;
+    font-weight: 600;
+}
+
+.volver {
+    background: var(--color-azul-oscuro);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 30px;
+}
+
+.volver:hover {
+    background: #002f5f;
+}
+
+
+/* FOOTER */
+footer {
+    background: var(--color-azul-oscuro);
+    color: #fff;
+    padding: 40px 60px;
+    display: flex;
+    /* ⭐️ CLAVE: Centra el grupo de columnas (col, col, col) */
+    justify-content: center;
+    flex-wrap: wrap;
+    /* ⭐️ CLAVE: Agrega espacio ENTRE las columnas */
+    gap: 80px;
+}
+
+footer .col {
+    margin-bottom: 20px;
+    width: 200px; /* Puedes ajustar este valor */
+}
+
+footer h4 {
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+footer p,
+footer a {
+    font-size: 14px;
+    color: #fff;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+footer .copy {
+    width: 100%;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 20px;
+    margin-top: 20px;
+    font-size: 13px;
+    color: #ccc;
+}
+
+#footer-logo-col {
+    width: 300px; /* Mantener el ancho de 300px para el contenedor del logo */
+    text-align: right; /* Opcional: para que el logo se alinee a la derecha dentro de su columna */
+}
+
+@media(max-width:900px) {
+    .asesorias {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .asesorias img {
+        width: 90%;
+        margin-top: 20px;
+    }
+
+    .bloques {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .sobre-mi {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* Ajustar el tamaño del contenedor del marco en móviles */
+    .sobre-mi .imagen-marco {
+        width: 200px;
+        height: 200px;
+        padding: 10px;
+        /* Ajuste del padding para el marco en móviles */
+        margin-bottom: 20px;
+        /* Espacio debajo del marco */
+    }
+
+    header nav {
+        flex-grow: 1;
+        justify-content: space-around;
+        margin: 10px 0;
+        width: 100%;
+    }
+
+    header {
+        flex-direction: column;
+        padding: 20px 20px;
+    }
+
+    header .logo {
+        height: auto;
+        margin-bottom: 10px;
+    }
+}
+
+.whatsapp-float {
+  /* Posicionamiento y tamaño */
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 30px; /* Distancia del borde inferior */
+  right: 30px; /* Distancia del borde derecho */
+  
+  /* Apariencia */
+  background-color: #25d366; /* Verde de WhatsApp */
+  color: white;
+  border-radius: 50%; /* Forma circular */
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+  text-decoration: none;
+  
+  /* Alineación del icono */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  /* Garantiza que esté siempre por encima de todo */
+  z-index: 9999; 
+  
+  /* Animación */
+  transition: all 0.3s ease;
+}
+
+.whatsapp-float:hover {
+  background-color: #128c7e; /* Verde más oscuro al pasar el ratón */
+  transform: scale(1.1); /* Ligero crecimiento al hacer hover */
+}
+
+/* Ajuste para dispositivos móviles */
+@media (max-width: 768px) {
+  .whatsapp-float {
+    width: 50px;
+    height: 50px;
+    bottom: 20px;
+    right: 20px;
+  }
+  .whatsapp-icon {
+    width: 25px; 
+    height: 25px;
+  }
+}
+
+/* Altura forzada del carrusel */
+.carousel-inner {
+    /* Ajusta este valor al alto deseado. 500px es un buen punto de partida */
+    height: 300px; 
+}
+
+/* Asegura que el ítem del carrusel ocupe la altura forzada, 
+   y la imagen se centre y cubra el área sin deformarse.
+*/
+.carousel-item {
+    height: 100%;
+}
+
+.carousel-item img {
+    /* La imagen debe ocupar el 100% del contenedor */
+    width: 100%;
+    height: 100%;
+    
+    /* SOLUCIÓN CLAVE: Rellena el contenedor sin deformar la imagen. 
+       Las partes sobrantes de la imagen (arriba/abajo o izquierda/derecha) se cortarán. */
+    object-fit: cover; 
+}
+
